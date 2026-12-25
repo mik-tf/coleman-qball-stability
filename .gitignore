@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+*.swp
+*~
+.lake/
+build/
+*.aux
+*.log
+*.out
+*.toc
+.run_all_build/

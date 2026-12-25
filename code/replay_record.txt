@@ -1,0 +1,16 @@
+qball O2: fma 0 hwsqrt 0 x87 0 libm 0
+thin O2: fma 0 hwsqrt 0 x87 0 libm 0
+qball O0: fma 0 hwsqrt 0 x87 0 libm 0
+thin O0: fma 0 hwsqrt 0 x87 0 libm 0
+sweep_1: -O0 == -O2, byte-identical, SHA-256 7a4155698fc274642724a81f0987806b39720de0ca8bd75f69f650a467c1c850
+SWEEP OK [0x0p+0,0x1.999999999999ap-2] boxes=2824 A=872 B=136 C=1816 minmargin A=7.6610e-05 B=5.6153e-01 C=4.7707e-04 lam1>=5.3020e-01 lam2>=0.7500 maxK<=76.5 maxrad<=1.19e-08 exact lam1=0x1.0f7793be3032ap-1 K=0x1.31e10964a9a8cp+6 rad=0x1.97b959c3a96f4p-27
+sweep_2: -O0 == -O2, byte-identical, SHA-256 18d6d15649e4a86cc4c7bbbc46015e7dc831ba65aa8fefda9347d660a61bdc33
+SWEEP OK [0x1.999999999999ap-2,0x1.6666666666666p-1] boxes=5070 A=0 B=0 C=5070 minmargin A=9.9999e+08 B=9.9999e+08 C=4.0162e+00 lam1>=8.6535e-03 lam2>=0.7500 maxK<=445.3 maxrad<=1.20e-06 exact lam1=0x1.1b8f62788d8acp-7 K=0x1.bd48b1a97ed62p+8 rad=0x1.3f7182c8e1d6ap-20
+sweep_3: -O0 == -O2, byte-identical, SHA-256 77b90f6007c929bf8ad2687754d43b831f0db90ebb66032177fd2dc46d7d8b5c
+SWEEP OK [0x1.6666666666666p-1,0x1.7652bd3c36114p-1] boxes=7778 A=0 B=0 C=7778 minmargin A=9.9999e+08 B=9.9999e+08 C=4.8387e+00 lam1>=1.2512e-03 lam2>=0.7500 maxK<=2645.1 maxrad<=9.59e-06 exact lam1=0x1.48049ba436b12p-10 K=0x1.4aa14409eabd9p+11 rad=0x1.418a1bb62be87p-17
+points: -O0 == -O2, byte-identical, SHA-256 b6634cd1c493e94d7190bbc50a49548e3e2d434caebdc6332d7556846bb61cea
+point 0x1.6666666666666p-1 mu=0.7000000000 lam1=8.695e-03 lam2=0.7500 rho=6.61e-10 rad=5.86e-07 P=[0x1.265eefdc68581p+11,0x1.265eeffb62dap+11] P1=[0x1.102717d378aecp+17,0x1.102e4a4029087p+17] P2=[-0x1.6ac65882f5c3ap+21,0x1.7efe3fc18d8efp+24] B=[0x1.355cc1e923c3bp+13,0x1.355cc25ab8d82p+13] ~ 2354.966794674940 139356.5800830165 25099839.75606626 9899.5948996011
+brackets: -O0 == -O2, byte-identical, SHA-256 b3653774db6816ef4de6d6190b6d3d0e2622278f8bcdb87baeb01d71f12666c4
+BRACKETS OK
+thinwall: -O0 == -O2, byte-identical, SHA-256 65cc1097befecc17c1e377f0d943fbbd7d8a4717415bd71a5dc85eebd8843487
+THINWALL OK eps in (0,0x1.374bc6a7ef9dcp-6] min 2epsN'/N>=1.18636 [0x1.2fb5b39ac5726p+0]

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Certified Branch, Turning Point, and Vakhitov-Kolokolov Spectral Stability of Three-Dimensional Coleman Q-Balls"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: Independent researcher
+date-released: 2026-12-25
+version: "1.0"
+repository-code: "https://github.com/mik-tf/coleman-qball-stability"
+license: CC-BY-4.0
+keywords:
+  - Q-balls
+  - non-topological solitons
+  - Vakhitov-Kolokolov criterion
+  - orbital stability
+  - computer-assisted proof
+  - interval arithmetic
+  - cubic-quintic Schrödinger equation

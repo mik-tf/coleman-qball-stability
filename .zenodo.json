@@ -1,0 +1,32 @@
+{
+  "title": "Certified Branch, Turning Point, and Vakhitov-Kolokolov Spectral Stability of Three-Dimensional Coleman Q-Balls",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/coleman-qball-stability",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>Q-balls are localized, non-topological solitons of a complex scalar field with a conserved charge. We consider the standard sextic model U(f) = (1/2)f^2 - (1/2)f^4 + (gamma/6)f^6 in three space dimensions, for every coupling gamma &gt; 3/4, where Q-balls exist exactly for omega_min &lt; omega &lt; 1 with omega_min^2 = 1 - 3/(4*gamma). We prove, with computer assistance, the complete stability diagram of the ground-state branch. For each gamma &gt; 3/4 there are exactly two transition frequencies omega_min &lt; omega_abs &lt; omega_c &lt; 1. The charge Q(omega) decreases strictly on (omega_min, omega_c), has a nondegenerate minimum at omega_c, and increases strictly on (omega_c, 1). The energy satisfies E &lt; Q exactly on (omega_min, omega_abs). The Q-balls are orbitally stable on (omega_min, omega_c), and they are unstable, with an exponentially growing radial mode, on (omega_c, 1). Both transition frequencies are smooth and strictly increasing in gamma, and omega_abs &gt; 0.817570, omega_c &gt; 0.917328 hold for all couplings. At gamma = 1 we certify omega_abs in [0.872410338, 0.872410340] and omega_c in [0.941473853, 0.941473862]. The two-parameter problem is reduced to one curve of profiles on 0 &lt;= mu &lt; 3/4, covered by 15672 boxes in outward-rounded binary64 arithmetic and an analytic thin-wall argument with interval checks as mu -&gt; 3/4. As a by-product, the mass curve of the 3D cubic-quintic Schrödinger equation has exactly one critical point.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Q-balls",
+    "non-topological solitons",
+    "Vakhitov-Kolokolov criterion",
+    "orbital stability",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "cubic-quintic Schrödinger equation"
+  ],
+  "language": "eng"
+}

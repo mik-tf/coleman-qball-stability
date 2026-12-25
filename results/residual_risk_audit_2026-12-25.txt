@@ -1,0 +1,77 @@
+Residual-Risk Verification Audit: coleman-qball-stability-paper
+Date: 2026-12-25
+Status: PASS
+
+Summary
+-------
+All three residual-risk verification upgrades passed with 0 failures:
+1. Outward decimal printing, exact binary64 endpoint literals, and independent numeric audit (MT-423).
+2. Six paired sabotage controls (each fault paired with an unmutated passing control and verified at its named gate, MT-424).
+3. Independent 36,156-check adversarial boundary-hypothesis scan across every Theorem, Corollary, Proposition, and Lemma (MT-425).
+
+
+1. Outward Decimal Printing and Independent Numeric Audit (MT-423)
+------------------------------------------------------------------
+- code/iv.h: Added dirfmt() (macros DN/UP) using print, strtod read-back, and outward stepping until the parsed decimal is strictly below (DN) or above (UP) the exact binary64 value, without libm, addressing glibc printf/strtod insensitivity to MXCSR-only rounding mode changes.
+- code/qball_cert.c, code/replay.sh, code/run_all.sh: Replaced literal 0.7311 with exact binary64 upper endpoint 0x1.7652bd3c36114p-1 (> 0.7311), strengthened radial spectral gap assertion to strict (-(-lam2+L) > 0.749), printed all box/summary/bracket/point decimal bounds via DN/UP, and added exact hex lam1, K, rad summary fields.
+- code/thinwall_cert.c: Replaced literal 0.019 with exact binary64 upper endpoint 0x1.374bc6a7ef9dcp-6 (> 0.019) and printed all decimal bounds via DN/UP (min 2 eps N'/N >= 1.18636 [0x1.2fb5b39ac5726p+0]).
+- code/mpcheck.py: Updated thin-wall finite-difference lower bound threshold to 1.18636 to match outward-printed certificate output.
+- Dual-optimization replay (code/replay_record.txt):
+  - Opcode audit (-O0 and -O2, qball_cert and thinwall_cert): fma 0, hwsqrt 0, x87 0, libm 0.
+  - Byte-identical -O0 == -O2 == results/*.txt verified for all 6 C99 certificate files:
+    - sweep_1.txt:  7a4155698fc274642724a81f0987806b39720de0ca8bd75f69f650a467c1c850 (2824 boxes; A=872, B=136, C=1816)
+    - sweep_2.txt:  18d6d15649e4a86cc4c7bbbc46015e7dc831ba65aa8fefda9347d660a61bdc33 (5070 boxes; C=5070)
+    - sweep_3.txt:  77b90f6007c929bf8ad2687754d43b831f0db90ebb66032177fd2dc46d7d8b5c (7778 boxes; C=7778)
+    - points.txt:   b6634cd1c493e94d7190bbc50a49548e3e2d434caebdc6332d7556846bb61cea
+    - brackets.txt: b3653774db6816ef4de6d6190b6d3d0e2622278f8bcdb87baeb01d71f12666c4
+    - thinwall.txt: 65cc1097befecc17c1e377f0d943fbbd7d8a4717415bd71a5dc85eebd8843487
+  - results/mpcheck.txt (e1be55d73f4c4be2d075e8a1b132c187cf5450b4d7d95210bdb7618f34ac175a): 2916 tests, 0 violations.
+  - results/SHA256SUMS: 7/7 files verified OK.
+- paper.md Table tab.sweep updated to strict outward bounds (0.53020, 0.0086535, 1.20e-6, 0.0012512, 9.59e-6, 2646).
+- Independent numeric audit (code/numeric_audit.py paper.md results/):
+  - Verified all 18 certified brackets across tab.main (9 rows), tab.abs (9 rows), and tab.hex (6 rows).
+  - Verified tab.sweep (3 rows, 15,672 total boxes) outward bounds for lambda_1, K, and radius s = c*sqrt(2).
+  - Verified ell(c) < 1e-3 on all 15,672 boxes (max ell(c) = 3.568e-04) and ell(c) < lambda (min lambda - ell = 1.023e-03).
+  - Verified all prose numerical constants, P(0) = 0.751897738912495989573545732715, all 19 thin-wall cells against formula (5.9) at endpoints and midpoints, and trial-function grid minimum 1.964344 >= 0.418.
+  - Independently recomputed all 18 roots (crit and abs at gamma = 3/4, 4/5, 9/10, 1, 3/2, 2, 5, 10, infinity) by 60-digit secant iteration (last step <= 2.7e-23), confirming every root lies strictly inside both the certified binary64 bracket and the published decimal interval (including Corollary 1.5 nu* in [0.02554529971, 0.02554530348]): 0 failures.
+
+
+2. Paired Sabotage Controls (MT-424)
+------------------------------------
+Executed via code/run_all.sh Section 2 (each mutation verified non-trivial via cmp -s, paired with an unmutated passing control, checked for exact exit code and named gate):
+- Control A (thinwall_cert.c): Unmutated control passes (THINWALL OK); mutant LAMN=11 rejected at exit 1 with supersolution gate ("super: LAM=11/20 ...").
+- Control B (thinwall_cert.c): Unmutated control passes (THINWALL OK); mutant eps0=0.030 passes supersolution and is rejected at exit 1 on cell 18 gate.
+- Control C1 (qball_cert.c): In-range control sweep [0.7300, 0.7301] passes (SWEEP OK); out-of-range parameter fault [0.74, 0.745] rejected at exit 4 at Newton-Kantorovich (NK) and STUCK gates.
+- Control C2 (qball_cert.c): Unmutated control sweep [0.70, 0.7005] passes (SWEEP OK); mutant spectral gap threshold 0.751 rejected at exit 4 at gap lam2= and STUCK gates.
+- Control D (qball_cert.c): Unmutated control point 0.5 passes; mutant impossible Newton-Kantorovich threshold K*L <= 0.0 rejected at exit 4 at NK and point 0x1p-1 gates.
+- Control E (mpcheck.py): Untampered control (points.txt, brackets.txt) passes with 0 violations; tampered points.txt flagged with VIOLATION point and tampered brackets.txt flagged with VIOLATION crit and VIOLATION abs.
+Result: 6/6 paired sabotage controls passed.
+
+
+3. Adversarial Boundary-Hypothesis Scan (MT-425)
+------------------------------------------------
+Independent Chebyshev-Lobatto collocation solver (code/boundary_scan.py, binary64 numpy/scipy, no code shared with C99 certificates) cross-checked against 60-digit mpmath shooting across 9 mu values (largest relative difference 8.1e-08). Tests every Theorem, Corollary, Proposition, and Lemma at boundary/edge hypotheses (mu -> 0+, mu -> 3/4-, overlap handover [0.731, 0.7311], gamma -> 3/4+ and gamma -> 1e12, frequencies just beside omega_c and omega_abs, synthetic curves for Lemma 2.1, near-equality trial functions for Lemma 4.3, downward-jump potentials for Lemma 4.2, and near-threshold K*ell -> 0.5 for Lemma 4.4):
+
+Statement / Check    Points   Failures   Boundary / Extremal Observations
+-----------------   -------   --------   --------------------------------
+engine                   36          0   max rel diff vs 60-digit mpmath = 8.1e-08 (9 mu values)
+joins                 15672          0   all 15,672 boxes join gap-free from 0.0 to >= 0.7311
+prop.cert              1007          0   A to mu1=0.102114, B to mu2=0.118981, C beyond; max lam1=-0.0012563, min lam2=1.00516
+handover                 21          0   overlap [0.731, 0.7311]: both certified and thin-wall bounds hold
+prop.thin              1042          0   eps in [1e-4, 0.019]: 2*eps*N'/N in [5.93860, 5.99930], min lam2=0.73818 >= 0.45
+lem.sup                1100          0   band-limited Green functions + random Gaussians: max ratio=0.7071067767 <= 1/sqrt(2)
+lem.gap                1100          0   piecewise downward-jump potentials: max eigenvalues below Lambda = 1
+lem.neg                2767          0   perturbed profiles across [0, 0.7311]: min slack (bound - lam1) = 1.3060e-09
+lem.nk                 1620          0   592 points with K*ell > 0.45; max K*ell(c)=0.4999966, max ||(1-Lap)v||/s=0.10806
+lem.abc                2103          0   true curve (mu0=0.102181206) + 1000 synthetic curves + 1100 gamma values in (3/4, 1e12]
+lem.eq                 1101          0   strict monotonicity of E/Q around omega_c across 1101 gamma values
+lem.index               999          0   999 (gamma, mu) edge+bulk points: max |phase eig|=4.41e-12, max |trans eig|=8.89e-11
+lem.reduced             999          0   reduced operator A0 index matches sign(Q') across all 999 points
+lem.grow                173          0   unique simple growing mode on unstable branch; smallest rate bracket hi=3.0289e-04
+lem.nogrow              780          0   zero growing modes on stable branch (max Re < 2e-3 and self-adjoint pencil > 0)
+thm.turn               1480          0   single nondegenerate turning point, Q -> inf at both ends, 2 balls for Q > Q_c
+thm.abs                1101          0   unique E=Q crossing with omega_abs < omega_c, monotone in gamma, universal window holds
+thm.stab               1952          0   spectral gap bounds (0.749*(1-omega^2) and 9/(20*gamma)) + linearized stability/instability
+cor.nls                1103          0   nu0 = mu0/4 in [0.02554529971, 0.02554530348], nondegenerate minimum, sign flips across nu0
+-----------------   -------   --------   --------------------------------
+TOTAL                 36156          0   0 failures across all boundary-hypothesis checks
