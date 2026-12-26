@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-25. (DOI to be added)
+Version 1.0.1, 2026-12-26. (DOI: [10.5281/zenodo.25643732](https://doi.org/10.5281/zenodo.25643732))
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643732.svg)](https://doi.org/10.5281/zenodo.25643732)
 
 We prove with computer assistance the complete stability diagram of the positive radial ground-state Q-ball branch in the three-dimensional sextic Coleman model for every coupling `gamma > 3/4`, establish the unique nondegenerate turning point `omega_c(gamma)` and absolute stability threshold `omega_abs(gamma) < omega_c(gamma)`, certify their values across couplings, and resolve the single-turning-point conjecture for the 3D cubic-quintic nonlinear Schrödinger mass curve.
 

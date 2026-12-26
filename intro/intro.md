@@ -2,7 +2,7 @@
 title: "When does a lump of field hold together? An introduction to Q-balls"
 description: "A plain-language companion introduction to Certified Branch, Turning Point, and Vakhitov-Kolokolov Spectral Stability of Three-Dimensional Coleman Q-Balls."
 author: "Michaël Perreault"
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -27,7 +27,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Q-balls; solitons; stability; conserved charge; interval arithmetic; computer-assisted proof.
 
-*Version 1.0, 2026-12-25. This text is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643732](https://doi.org/10.5281/zenodo.25643732). This text is licensed under CC BY 4.0.*
 
 # A lump that turns {#sec.lump}
 

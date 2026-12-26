@@ -2,7 +2,7 @@
 title: "Certified Branch, Turning Point, and Vakhitov-Kolokolov Spectral Stability of Three-Dimensional Coleman Q-Balls"
 author: "Michaël Perreault"
 description: "A computer-assisted proof of the full stability diagram of the ground-state Q-balls of the sextic model in three space dimensions, for every coupling above the vacuum bound: one charge minimum, one absolute stability frequency, index one, and certified values."
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -33,7 +33,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Q-balls; non-topological solitons; Vakhitov-Kolokolov criterion; orbital stability; computer-assisted proof; interval arithmetic; cubic-quintic Schrödinger equation.
 
-*Version 1.0, 2026-12-25. CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643732](https://doi.org/10.5281/zenodo.25643732). CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -868,7 +868,7 @@ The result has clear limits. It concerns the classical field with one complex sc
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/coleman-qball-stability; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/coleman-qball-stability (DOI: 10.5281/zenodo.25643732).
 
 The folder `code/` contains the two certificate programs `qball_cert.c` and `thinwall_cert.c` with the interval header `iv.h`, the replay script `replay.sh`, the full verification runner `run_all.sh`, and the independent checks `mpcheck.py`, `boundary_scan.py` and `numeric_audit.py`. The folder `results/` contains their outputs and `results/SHA256SUMS`, and `code/replay_record.txt` records the replay with the SHA-256 values of the outputs. The file `results/residual_risk_audit_2026-12-25.txt` records the paired controls, the scan and the audit of the decimals. The command `sh replay.sh <existing build directory>` rebuilds the programs at both optimization levels, audits the machine code, runs everything and compares the outputs; `sh run_all.sh <existing build directory>` additionally runs the paired controls, checks `results/SHA256SUMS`, and runs `mpcheck.py`. The replay takes about half an hour with two processes on a shared machine. The figures are made by `figures/make_figures.py`.
 
